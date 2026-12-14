@@ -6,7 +6,7 @@ import styles from "./app-menu.module.css";
 
 export async function openWebsite(
   peer: ReturnType<typeof useRpc>["peer"],
-  url = "https://github.com/exe-shivam/PiBot",
+  url = "https://github.com/exe-shivam/DeftlyBot",
 ) {
   if (!peer) throw new Error("app_offline");
   await peer.call("app.openLink", { url });
@@ -112,7 +112,7 @@ export function FeedbackPanel() {
   const t = useT(),
     { peer } = useRpc();
   // The public repository; the person can still point feedback at a fork.
-  const [repository, setRepository] = useState("exe-shivam/PiBot");
+  const [repository, setRepository] = useState("exe-shivam/DeftlyBot");
   const [title, setTitle] = useState("");
   const [confirming, setConfirming] = useState(false);
   const [text, setText] = useState(""),

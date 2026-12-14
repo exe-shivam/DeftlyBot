@@ -5,7 +5,7 @@
   "private": true,
   "description": "Deftly Bot desktop application by Deftly Solutions",
   "author": "Shivam Jaiswal <shivamkumarx100@gmail.com> (Deftly Solutions)",
-  "homepage": "https://github.com/exe-shivam/PiBot",
+  "homepage": "https://github.com/exe-shivam/DeftlyBot",
   "license": "Apache-2.0",
   "pibot": {
     "layer": "L5"

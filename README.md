@@ -4,7 +4,7 @@
 
 > **Maintained by Deftly Solutions**
 > **Founder & Developer:** Shivam Jaiswal
-> **Repository:** [exe-shivam/PiBot](https://github.com/exe-shivam/PiBot)
+> **Repository:** [exe-shivam/DeftlyBot](https://github.com/exe-shivam/DeftlyBot)
 > **License & Origin:** Apache-2.0 · Enhanced and independently maintained derivative of [Pi Bot](https://github.com/w01fb0ss/PiBot), built on the [pi](https://github.com/earendil-works/pi) agent kernel.
 
 - **Safe by default.** Commands run in a sandbox, every tool call goes through one policy engine,
