@@ -18,12 +18,12 @@ let partial = "",
   lastIcon,
   lastTasks = -1;
 function emit(action) {
-  output.writeData($(action + "\n").dataUsingEncoding($.NSUTF8StringEncoding));
+  output.writeData($(`${action}\n`).dataUsingEncoding($.NSUTF8StringEncoding));
 }
 function setting(name) {
   $.NSWorkspace.sharedWorkspace.openURL(
     $.NSURL.URLWithString(
-      "x-apple.systempreferences:com.apple.preference.security?Privacy_" + name,
+      `x-apple.systempreferences:com.apple.preference.security?Privacy_${name}`,
     ),
   );
 }
@@ -59,7 +59,7 @@ ObjC.registerSubclass({
         prompt.addButtonWithTitle(l("显示本机配对码", "Show code from this computer"));
         const result = prompt.runModal;
         if (result === $.NSAlertFirstButtonReturn)
-          emit("pair-code:" + ObjC.unwrap(input.stringValue));
+          emit(`pair-code:${ObjC.unwrap(input.stringValue)}`);
         else if (result === $.NSAlertThirdButtonReturn) emit("pair");
       },
     },

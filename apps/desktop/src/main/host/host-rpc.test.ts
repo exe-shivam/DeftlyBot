@@ -1,6 +1,12 @@
 import { createPeer, HostMethods } from "@pibot/protocol";
 import { createRedactor } from "@pibot/secrets";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("electron", () => ({
+  app: { getPath: vi.fn(() => "/tmp"), isPackaged: false },
+  shell: { openExternal: vi.fn(async () => {}) },
+}));
+
 import { memoryPorts } from "../../test-port.ts";
 import { createEnvReader } from "../brain/env-detect.ts";
 import { registerHostRpc } from "./host-rpc.ts";

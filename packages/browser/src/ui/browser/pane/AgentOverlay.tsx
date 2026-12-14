@@ -90,7 +90,6 @@ export function AgentOverlay(props: AgentOverlayProps) {
       )}
       <div ref={dock} className="agent-dock" data-faded={(faded && !open) || undefined}>
         {props.card && <div className="agent-card">{props.card}</div>}
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: hover only reveals the same buttons */}
         <div
           className="agent-pill"
           data-state={state}

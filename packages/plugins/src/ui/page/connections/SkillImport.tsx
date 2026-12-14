@@ -287,15 +287,13 @@ export function PreviewBody({
           <strong>{t("skills.preview.source")}</strong> · {source}
         </p>
         {summary && (
-          <>
-            <p className={styles.note}>
-              <strong>{t("skills.preview.size")}</strong> ·{" "}
-              {t("skills.preview.sizeValue", {
-                size: size(summary.totalBytes),
-                count: summary.fileCount,
-              })}
-            </p>
-          </>
+          <p className={styles.note}>
+            <strong>{t("skills.preview.size")}</strong> ·{" "}
+            {t("skills.preview.sizeValue", {
+              size: size(summary.totalBytes),
+              count: summary.fileCount,
+            })}
+          </p>
         )}
         {details.installationTemplate ? (
           <p role="alert" className={styles.error}>

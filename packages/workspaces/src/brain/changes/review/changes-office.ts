@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { lstat, realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { OfficeCompareFormat, OfficeComparePort } from "@pibot/office-contract";
+import type { OfficeCompareFormat } from "@pibot/office-contract";
 import { containsPath } from "@pibot/policy";
 import type { ChangesDiff, MethodParams } from "@pibot/workspaces-contract/full";
 import { type ChangesScope, changesError } from "../changes-scope.ts";

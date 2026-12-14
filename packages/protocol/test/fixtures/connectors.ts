@@ -138,13 +138,15 @@ export const connectorMethodCases = {
       digest: "a".repeat(64),
       manifest: {
         ...manifest,
-        servers: [
-          {
-            ...manifest.servers[0]!,
-            headers: { Authorization: "" },
-            auth: { kind: "bearer", secretNames: ["SAVED_KEY"] },
-          },
-        ],
+        servers: manifest.servers[0]
+          ? [
+              {
+                ...manifest.servers[0],
+                headers: { Authorization: "" },
+                auth: { kind: "bearer", secretNames: ["SAVED_KEY"] },
+              },
+            ]
+          : [],
       },
       savedKeys: [{ serverId: "test", names: ["SAVED_KEY"] }],
       expiresAt: at,

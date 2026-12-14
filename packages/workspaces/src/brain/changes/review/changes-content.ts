@@ -31,7 +31,6 @@ type Content =
   | { state: "ok"; bytes: Buffer }
   | { state: "missing" }
   | { state: "too_large"; size: number };
-type Source = Pick<MethodParams["changes.lines"], "path" | "scope" | "commit" | "runId">;
 
 /** Opens without following a final symlink and only inside `root` (checked on the real path). */
 async function folderFile(

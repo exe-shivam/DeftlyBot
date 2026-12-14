@@ -220,7 +220,7 @@ export function createDouyinSignIn(service: DouyinService): PluginSignInControll
           runtimeInstalled: true,
         };
       }
-      if (!data || data.status !== "pending") {
+      if (data?.status !== "pending") {
         service.trace?.(stage, "INVALID_RESPONSE");
         return { state: "error", errorCode: "INVALID_RESPONSE", runtimeInstalled: true };
       }

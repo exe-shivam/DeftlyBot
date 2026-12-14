@@ -251,30 +251,28 @@ export function FolderPicker({
                 }
               />
             ) : variant === "draft" ? (
-              <>
-                <div className={styles.group}>
-                  {inherit &&
-                    item("inherit", t("folders.inherit", { name: inherit.name }), inherit.select, {
-                      icon: ["folder", "amber"],
-                      checked: inherit.active,
-                    })}
-                  {item("pick", t("folders.pickOther"), () => model.pick("only"), {
-                    icon: ["search", "blue"],
+              <div className={styles.group}>
+                {inherit &&
+                  item("inherit", t("folders.inherit", { name: inherit.name }), inherit.select, {
+                    icon: ["folder", "amber"],
+                    checked: inherit.active,
                   })}
-                  {runnerItem("only")}
-                  {item("create", t("folders.create"), () => model.pick("only", true), {
-                    icon: ["plus", "green"],
-                  })}
-                  {item("home", t("folders.useHome"), () => model.setOnly("home"), {
-                    icon: ["home", "amber"],
-                    checked:
-                      !inherit?.active &&
-                      model.primary.id === "home" &&
-                      !model.readonly.length &&
-                      !model.writable?.length,
-                  })}
-                </div>
-              </>
+                {item("pick", t("folders.pickOther"), () => model.pick("only"), {
+                  icon: ["search", "blue"],
+                })}
+                {runnerItem("only")}
+                {item("create", t("folders.create"), () => model.pick("only", true), {
+                  icon: ["plus", "green"],
+                })}
+                {item("home", t("folders.useHome"), () => model.setOnly("home"), {
+                  icon: ["home", "amber"],
+                  checked:
+                    !inherit?.active &&
+                    model.primary.id === "home" &&
+                    !model.readonly.length &&
+                    !model.writable?.length,
+                })}
+              </div>
             ) : (
               <>
                 <p className={styles.heading}>{heading ?? t("folders.title")}</p>

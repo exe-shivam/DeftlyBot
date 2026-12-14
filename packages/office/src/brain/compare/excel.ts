@@ -1,6 +1,6 @@
 import type { OfficePackage } from "../ooxml/package.ts";
-import { attribute, type Element, elements, leafText, type XmlPart } from "../ooxml/xml.ts";
-import { type Change, clip, insertAt } from "./blocks.ts";
+import { type Element, elements, leafText, type XmlPart } from "../ooxml/xml.ts";
+import { type Change, clip } from "./blocks.ts";
 
 const S = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 const WORKBOOK = "xl/workbook.xml";

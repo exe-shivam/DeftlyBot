@@ -22,7 +22,7 @@ export function VideoModelPrice({ model }: { model: BuiltinVideoCatalogModel }) 
           ? rates
               .map(
                 ([size, amount]) =>
-                  t("video.catalogPricePerSecond", { price: usd(amount) }) + ` (${size})`,
+                  `${t("video.catalogPricePerSecond", { price: usd(amount) })} (${size})`,
               )
               .join(" · ")
           : undefined;

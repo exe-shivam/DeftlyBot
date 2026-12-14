@@ -243,8 +243,7 @@ export function fixedOutsideCommand(analysis: CommandAnalysis | undefined, platf
   // These programs are exactly the ones the analyzer does not know, so its semantic unknowns are
   // expected; syntactic ones (expansions, substitutions, budget cut-offs) still keep the line out.
   if (
-    !analysis ||
-    analysis.commands.length !== 1 ||
+    analysis?.commands.length !== 1 ||
     !analysis.warnings.every((warning) => SYNTAX_KNOWN.has(warning))
   )
     return false;
