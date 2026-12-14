@@ -29,7 +29,8 @@ export async function main(root: string, argv: string[], report: (line: string) 
         .prepare(
           `SELECT count(*) AS rows, coalesce(sum(tokens),0) AS tokens, coalesce(sum(cost_usd),0) AS cost FROM ${table} WHERE status='done'`,
         )
-        .get()!;
+        .get();
+      if (!row) continue;
       maintenance[table] ??= { rows: 0, tokens: 0, costUsd: 0 };
       const total = maintenance[table];
       total.rows += Number(row.rows);

@@ -40,9 +40,11 @@ export async function recall(r: Runtime) {
   );
   const rows = await r.client.call("memory.list", { botId: r.a, ...owner(r.a), limit: 100 });
   requireThat(rows.length === 60, "seed_count");
+  const targetId = ids[44];
+  requireThat(targetId !== undefined, "seed_target_missing");
   r.setScript([
     call("memory_search", { query: "检索标识四十五", scope: "bot" }),
-    call("memory_get", { id: ids[44]!, scope: "bot" }),
+    call("memory_get", { id: targetId, scope: "bot" }),
     say(detail),
   ]);
   const start = r.requests.length;

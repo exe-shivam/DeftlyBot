@@ -166,14 +166,18 @@ export async function runtime(root: string, o: Options, ledger: Ledger, signal: 
         },
       });
     // SDK modules may retain their own fetch; observe at the actual HTTP receiving boundary.
-    if (o.real)
+    if (o.real) {
+      if (!o.baseUrl || !o.key || !o.model) {
+        throw new Error("Real mode requires baseUrl, key, and model");
+      }
       relay = await realRelay(
-        o.baseUrl!,
+        o.baseUrl,
         ledger,
         observe,
         AbortSignal.any([signal, lifecycle.signal]),
       );
-    const baseUrl = relay?.url ?? `${fake!.url}/v1`;
+    }
+    const baseUrl = relay?.url ?? `${fake?.url ?? ""}/v1`;
     const brainOptions: Parameters<typeof startBrain>[0] = {
       port: ports[0],
       dataDir: join(root, "data"),
@@ -216,10 +220,10 @@ export async function runtime(root: string, o: Options, ledger: Ledger, signal: 
       name: "Memory acceptance",
       baseUrl,
       api: o.real ? o.api : "openai-completions",
-      apiKey: o.real ? o.key! : "synthetic-only",
+      apiKey: o.real ? (o.key ?? "") : "synthetic-only",
       ...(o.real ? { headers: o.headers } : {}),
       models: o.real
-        ? [{ id: o.model!, contextWindow: 1_000_000, maxTokens: 2048 }]
+        ? [{ id: o.model ?? "", contextWindow: 1_000_000, maxTokens: 2048 }]
         : [
             { id: "task", contextWindow: 1_000_000, maxTokens: 2048 },
             { id: "aux", contextWindow: 65536, maxTokens: 2048 },
@@ -227,7 +231,7 @@ export async function runtime(root: string, o: Options, ledger: Ledger, signal: 
             { id: "member", contextWindow: 1_000_000, maxTokens: 2048 },
           ],
     });
-    const modelId = o.real ? o.model! : "task";
+    const modelId = o.real ? (o.model ?? "") : "task";
     await client.call("settings.set", {
       defaultModel: { provider: provider.id, id: modelId, thinkingLevel: "off" },
       auxiliaryModel: { provider: provider.id, id: o.real ? modelId : "aux" },

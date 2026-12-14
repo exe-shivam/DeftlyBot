@@ -73,8 +73,10 @@ export async function userBudget(r: Runtime, signal: AbortSignal) {
     const start = r.requests.length;
     const result = await r.turn(r.a, text);
     const chats = r.requests.slice(start).filter((request) => request.kind === "chat");
-    requireThat(chats.length > 0, "budget_chat_request_missing");
-    return { ids: receipt(r, result.message.id), request: chats.at(-1)! };
+    const lastChat = chats.at(-1);
+    requireThat(lastChat !== undefined, "budget_chat_request_missing");
+    if (!lastChat) throw new Error("budget_chat_request_missing");
+    return { ids: receipt(r, result.message.id), request: lastChat };
   };
   const plain = "请简单回复收到。";
   const first = await turn(plain);
@@ -93,12 +95,14 @@ export async function userBudget(r: Runtime, signal: AbortSignal) {
   );
   const index = new Map(seeds.map((seed, i) => [seed.id, i]));
   for (const seed of seeds) {
-    const i = index.get(seed.id)!;
+    const i = index.get(seed.id);
+    if (i === undefined) throw new Error(`Missing seed index for ${seed.id}`);
     const [head, tail] = [first.request.markers[i * 2], first.request.markers[i * 2 + 1]];
     if (resident.has(seed.id)) requireThat(!!tail, "budget_resident_text_missing");
     else requireThat(!head && !tail, "budget_rest_injected_without_query");
   }
-  const last = ordered.at(-1)!;
+  const last = ordered.at(-1);
+  if (!last) throw new Error("budget_fixture_last_missing");
   requireThat(!resident.has(last.id), "budget_fixture_last_resident");
   const recalled = await turn(`请简单回复收到。参考 ${last.tail.slice(2)}`);
   requireThat(
