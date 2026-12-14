@@ -114,8 +114,8 @@ describe("Logo", () => {
     (variant: LogoVariant) => {
       const html = renderToStaticMarkup(<Logo variant={variant} />);
       expect(html).toContain(`data-variant="${variant}"`);
-      expect(html).toContain('d="M38 41 L40 57"');
-      expect(html).toContain('d="M62 41 L60 57"');
+      expect(html).toContain('d="M34 29 H53 C68 29 74 37 74 50 C74 63 68 71 53 71 H34 V29"');
+      expect(html).toContain('d="M48 43 L56 50 L48 57"');
       if (variant === "tray") {
         expect(html.match(/<path/g)).toHaveLength(3);
         expect(html).toContain('fill="var(--tray-ink)"');

@@ -36,5 +36,5 @@ export function readLogoSource() {
 }
 
 export function faceSvg(paths: string[], ink: string, width: number): string {
-  return `<g fill="none" stroke="${ink}" stroke-width="${width}" stroke-linecap="round">${paths.map((path) => `<path d="${path}"/>`).join("")}</g>`;
+  return `<g fill="none" stroke="${ink}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${paths.map((path) => `<path d="${path}"/>`).join("")}</g>`;
 }

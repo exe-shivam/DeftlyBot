@@ -1,6 +1,13 @@
 {
   "name": "pibot",
   "version": "0.2.2",
+  "description": "Deftly Bot by Deftly Solutions — local-first multi-agent AI desktop workspace (derived from Pi Bot)",
+  "author": "Shivam Jaiswal <shivamkumarx100@gmail.com> (Deftly Solutions)",
+  "homepage": "https://github.com/exe-shivam/PiBot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/exe-shivam/PiBot.git"
+  },
   "license": "Apache-2.0",
   "private": true,
   "type": "module",

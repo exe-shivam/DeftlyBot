@@ -6,7 +6,7 @@ import styles from "./app-menu.module.css";
 
 export async function openWebsite(
   peer: ReturnType<typeof useRpc>["peer"],
-  url = "https://pibot.space",
+  url = "https://github.com/exe-shivam/PiBot",
 ) {
   if (!peer) throw new Error("app_offline");
   await peer.call("app.openLink", { url });
@@ -57,6 +57,8 @@ export function AboutPanel() {
             ? `v${data.info.version.split(":")[0]}${typeof __PIBOT_COMMIT__ !== "undefined" && __PIBOT_COMMIT__ ? ` · ${__PIBOT_COMMIT__.slice(0, 8)}` : ""} · pi ${data.info.piVersion}`
             : t("common.loading")}
         </p>
+        <p className={styles.note}>{t("appMenu.developedBy")}</p>
+        <p className={styles.note}>{t("appMenu.copyrightFooter")}</p>
       </div>
       {error && (
         <p role="alert" className={styles.error}>
@@ -110,7 +112,7 @@ export function FeedbackPanel() {
   const t = useT(),
     { peer } = useRpc();
   // The public repository; the person can still point feedback at a fork.
-  const [repository, setRepository] = useState("w01fb0ss/PiBot");
+  const [repository, setRepository] = useState("exe-shivam/PiBot");
   const [title, setTitle] = useState("");
   const [confirming, setConfirming] = useState(false);
   const [text, setText] = useState(""),
@@ -218,7 +220,7 @@ export function FeedbackPanel() {
               if (!peer) throw new Error("app_offline");
               const info = await peer.call("app.getInfo", undefined);
               await navigator.clipboard.writeText(
-                `PiBot v${info.version.split(":")[0]} · ${info.platform}\n${title.trim()}\n\n${text.trim()}`,
+                `Deftly Bot v${info.version.split(":")[0]} · ${info.platform}\n${title.trim()}\n\n${text.trim()}`,
               );
               return t("appMenu.copied");
             })

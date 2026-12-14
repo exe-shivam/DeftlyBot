@@ -1,53 +1,41 @@
-# Pi Bot
+# Deftly Bot — by Deftly Solutions
 
-**Tell Pi what you need. A team of AI Bots plans it and does it on your own computer, and every
-risky step waits for your OK, even from your phone.** Open source, local-first, on macOS,
-Windows and Linux, with an Android app. Built on the [pi](https://github.com/earendil-works/pi)
-agent kernel.
+**A local-first AI agent team that plans and executes tasks on your own computer, with every risky step waiting for your approval — even from your phone.**
+
+> **Maintained by Deftly Solutions**
+> **Founder & Developer:** Shivam Jaiswal
+> **Repository:** [exe-shivam/PiBot](https://github.com/exe-shivam/PiBot)
+> **License & Origin:** Apache-2.0 · Enhanced and independently maintained derivative of [Pi Bot](https://github.com/w01fb0ss/PiBot), built on the [pi](https://github.com/earendil-works/pi) agent kernel.
 
 - **Safe by default.** Commands run in a sandbox, every tool call goes through one policy engine,
   and every change is listed for review; on macOS it rolls back from automatic checkpoints.
-- **Approve from anywhere.** The Android app links to your computer over an end-to-end
-  encrypted connection. Approve a step from your phone and the Bots finish and send the result back.
+- **Approve from anywhere.** The Android/iOS companion app links to your computer over an
+  end-to-end encrypted connection. Approve a step from your phone and your Bots finish and send
+  the result back.
 - **Bring your coding agents.** Claude Code, Codex, Cursor, OpenCode and Antigravity join as Bots
   next to your own, in direct and group chats, behind the same approvals.
 - **Yours.** Apache-2.0, no telemetry, local models through Ollama or your own API keys.
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
-  <a href="https://github.com/w01fb0ss/PiBot/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/w01fb0ss/PiBot?include_prereleases"></a>
+  <img alt="Maintainer: Deftly Solutions" src="https://img.shields.io/badge/maintainer-Deftly%20Solutions-4F46E5">
+  <img alt="Developer: Shivam Jaiswal" src="https://img.shields.io/badge/developer-Shivam%20Jaiswal-10B981">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-lightgrey">
-  <a href="https://pibot.space"><img alt="Website" src="https://img.shields.io/badge/website-pibot.space-8b5cf6"></a>
-  <a href="https://pibot.space/en/guides/"><img alt="Docs" src="https://img.shields.io/badge/docs-pibot.space%2Fen%2Fguides-0ea5e9"></a>
 </p>
 
-<p align="center">
-  <a href="docs/assets/pibot-intro-60s.mp4"><img src="docs/assets/pibot-intro-15s.gif" width="800" alt="Pi Bot in 15 seconds (click for the 60-second video with sound)"></a>
-</p>
-
-<p align="center">▶ <a href="docs/assets/pibot-intro-60s.mp4">Watch the 60-second video</a> · <a href="https://pibot.space">Download</a> · <a href="docs/guide/README.md">User guide</a> · <a href="https://pibot.space/en/guides/">Online docs</a></p>
-
-[English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md)
-
-Pi Bot is a desktop app in which a team of named Bots works on your own computer. You chat with a
-Bot directly or put several in a group chat, give them a working folder, and they plan, run
+Deftly Bot is a desktop app in which a team of named Bots works on your own computer. You chat with
+a Bot directly or put several in a group chat, give them a working folder, and they plan, run
 commands, edit files and hand work to each other, while every risky step waits for your approval.
 The "brain" runs on your machine too: chats, files, memory and keys stay local, and only the
 model provider you choose sees the prompts you send.
 
-Website and downloads: <https://pibot.space> · User guide: [docs/guide](docs/guide/README.md) · Online docs: <https://pibot.space/en/guides/>
+User guide: [docs/guide](docs/guide/README.md) · Privacy notes: [docs/privacy](docs/privacy/)
 
-## Sponsors
+## Enhancements & Fixes in this Deftly Solutions Edition
 
-<a href="https://modelgo.ai/?utm_source=pibot&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=pibot&amp;ad_group_id=readme" target="_blank" rel="noopener noreferrer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/modelgo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/sponsors/modelgo-light.svg" />
-    <img src="docs/assets/sponsors/modelgo-light.svg" alt="ModelGo" height="36" />
-  </picture>
-</a>
-
-One API key, every model.
+- **Deftly Solutions Identity & Brand System:** Redesigned geometric brand mark, regenerated macOS/Windows/Linux/browser-extension app icons and tray assets, SVG favicon, updated window titlebar, About panel, and localization strings.
+- **Reliability & Test Fixes:** Mocked Electron host boundary in `apps/desktop/src/main/host/host-rpc.test.ts` so headless/CI test runs pass reliably without requiring a pre-installed Electron binary.
+- **Code Quality & Lint Cleanup:** Resolved unused imports/variables, unnecessary JSX fragments, non-null assertions, and optional-chaining/template-literal issues across `apps/` and `packages/`.
 
 ## What's new
 

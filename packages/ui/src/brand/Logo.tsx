@@ -19,7 +19,7 @@ export function Logo({
   variant = "mark",
   tone = variant === "tray" ? "ink" : "violet",
   size = 96,
-  label = "Pi Bot",
+  label = "Deftly Bot",
   className,
 }: LogoProps) {
   const id = useId();
@@ -52,9 +52,10 @@ export function Logo({
           fill="none"
           strokeWidth={size <= 22 ? 10.5 : 9.5}
           strokeLinecap="round"
+          strokeLinejoin="round"
         >
-          <path d="M38 41 L40 57" />
-          <path d="M62 41 L60 57" />
+          <path d="M34 29 H53 C68 29 74 37 74 50 C74 63 68 71 53 71 H34 V29" />
+          <path d="M48 43 L56 50 L48 57" />
         </g>
         {tray && (
           <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>

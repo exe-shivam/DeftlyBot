@@ -1,9 +1,11 @@
 {
   "name": "@pibot/desktop",
-  "desktopName": "pi-bot.desktop",
+  "desktopName": "deftly-bot.desktop",
   "version": "0.2.2",
   "private": true,
-  "homepage": "https://pibot.space",
+  "description": "Deftly Bot desktop application by Deftly Solutions",
+  "author": "Shivam Jaiswal <shivamkumarx100@gmail.com> (Deftly Solutions)",
+  "homepage": "https://github.com/exe-shivam/PiBot",
   "license": "Apache-2.0",
   "pibot": {
     "layer": "L5"
